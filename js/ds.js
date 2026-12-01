@@ -40,6 +40,8 @@
   function maskPhone(input) {
     input.addEventListener('input', function () {
       var v = this.value.replace(/\D/g, '');
+      v = v.replace(/^0+/, ''); // remove 0 de discagem (ex.: 032...)
+      if (v.length > 11 && v.indexOf('55') === 0) v = v.slice(2); // remove +55 do pais (autofill/colar)
       if (v.length > 11) v = v.slice(0, 11);
 
       if (v.length > 6) {
